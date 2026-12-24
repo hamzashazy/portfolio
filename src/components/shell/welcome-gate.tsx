@@ -116,13 +116,13 @@ export function WelcomeGate() {
           type="text"
           maxLength={40}
           autoComplete="given-name"
-          placeholder="YOUR NAME (OPTIONAL)"
-          className="animate-rise mt-8 h-12 min-h-11 w-full max-w-xs rounded-full border border-bar-foreground/30 bg-transparent px-5 text-center text-base placeholder:font-mono placeholder:text-[11px] placeholder:tracking-[0.12em] placeholder:text-bar-foreground/60 focus-visible:border-gold focus-visible:bg-bar-foreground/10 focus-visible:ring-[3px] focus-visible:ring-gold/70 focus-visible:outline-none"
+          placeholder="Your name (optional)"
+          className="animate-rise mt-8 h-12 min-h-11 w-full max-w-xs rounded-full border border-bar-foreground/30 bg-transparent px-5 text-center text-base placeholder:text-bar-foreground/60 focus-visible:border-gold focus-visible:bg-bar-foreground/10 focus-visible:ring-[3px] focus-visible:ring-gold/70 focus-visible:outline-none"
           style={rise(300)}
         />
         <button
           type="submit"
-          className="animate-rise mt-4 inline-flex h-12 max-w-full cursor-pointer items-center rounded-full bg-bar-foreground px-7 font-mono text-[12px] tracking-[0.12em] text-bar uppercase transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bar focus-visible:outline-none"
+          className="animate-rise mt-4 inline-flex h-12 max-w-full cursor-pointer items-center rounded-full bg-bar-foreground px-7 text-[12px] text-bar transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bar focus-visible:outline-none"
           style={rise(400)}
         >
           <span className="grid max-w-[18rem]">
@@ -143,7 +143,7 @@ export function WelcomeGate() {
         <button
           type="button"
           onClick={() => enter(true)}
-          className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 font-mono text-[11px] tracking-[0.12em] text-bar-foreground/75 uppercase underline-offset-4 transition-colors hover:text-bar-foreground hover:underline focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bar focus-visible:outline-none"
+          className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 text-[13px] text-bar-foreground/75 underline-offset-4 transition-colors hover:text-bar-foreground hover:underline focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bar focus-visible:outline-none"
           style={rise(500)}
         >
           Skip

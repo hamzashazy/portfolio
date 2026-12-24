@@ -26,7 +26,7 @@ export function Film({ film, title, className }: { film: FilmData; title: string
           <span className="absolute top-1/2 left-1/2 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform duration-300 group-hover:scale-110">
             <Play className="size-6 translate-x-0.5 fill-current" />
           </span>
-          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur">
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[13px] text-white backdrop-blur">
             0:{String(film.seconds).padStart(2, "0")} · with sound
           </span>
         </button>

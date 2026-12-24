@@ -2,10 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { setVisitorName, useVisitorName } from "@/hooks/use-visitor-name";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 const fmt = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
 
 export function GreetingCard() {
@@ -38,26 +36,18 @@ export function GreetingCard() {
   ];
 
   return (
-    <div className="surface p-6 shadow-[0_18px_50px_-24px_color-mix(in_oklch,var(--gold)_55%,transparent)]">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.h2
-          key={heading}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.3, ease } }}
-          exit={{ opacity: 0, transition: { duration: 0.12 } }}
+    <div className="surface p-6">
+        <h2
           className="text-3xl"
         >
           {heading}
-        </motion.h2>
-      </AnimatePresence>
-
-      <AnimatePresence mode="wait" initial={false}>
+        </h2>
         {name && ack ? (
-          <motion.p key="ack" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.3, ease } }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="mt-3 min-h-11 text-sm text-foreground">
+          <p key="ack" role="status" className="mt-3 min-h-11 text-sm text-foreground">
             Nice to meet you, {ack}.
-          </motion.p>
+          </p>
         ) : name ? (
-          <motion.div key="known" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.3, ease } }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="mt-3 flex items-center justify-between gap-3 text-sm text-muted-foreground">
+          <div key="known" className="mt-3 flex items-center justify-between gap-3 text-sm text-muted-foreground">
             <p>Good to have you here.</p>
             <button
               type="button"
@@ -66,13 +56,10 @@ export function GreetingCard() {
             >
               Not you?
             </button>
-          </motion.div>
+          </div>
         ) : (
-          <motion.form
+          <form
             key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.3, ease } }}
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
             className="mt-3"
             onSubmit={(e) => {
               e.preventDefault();
@@ -104,9 +91,8 @@ export function GreetingCard() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
             </div>
-          </motion.form>
+          </form>
         )}
-      </AnimatePresence>
 
       <dl className="mt-6 divide-y divide-border border-t border-border text-sm">
         {rows.map(([k, v]) => (

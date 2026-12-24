@@ -134,15 +134,16 @@ export const ecommerce: Project[] = [
   {
     slug: "oleic",
     title: "Oleic",
-    tagline: "A small-batch oils and serums store with a no-code admin I built from scratch.",
+    tagline: "A finished oils and skincare store with a no-code admin I built from scratch.",
     category: "ecommerce",
     status: "live",
     platforms: ["web"],
-    stack: ["HTML", "CSS", "JavaScript", "Supabase", "PostgreSQL"],
+    statusNote: "Complete",
+    stack: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "Vercel"],
     role: "Solo build",
     year: 2026,
     market: true,
-    featured: false,
+    featured: true,
     order: 5,
     cover: { src: "/projects/oleic/home.webp", alt: "Oleic home: Your best care starts here", frame: "browser" },
     screenshots: [
@@ -154,7 +155,7 @@ export const ecommerce: Project[] = [
     ],
     links: { live: "https://oleic.store" },
     summary:
-      "Oleic sells hair, beard, body and skin oils and serums, with cash on delivery across Pakistan. I built the storefront in plain HTML, CSS and JavaScript on a Supabase backend, then added an admin that edits every page, text, theme and product without touching code.",
+      "Oleic sells hair, beard and body oils, a skin serum and face washes, with cash on delivery across Pakistan. The store is finished and live on its own domain: a Next.js storefront on a Supabase backend, with an admin that edits every page, text, theme and product without touching code.",
     highlights: [
       "Live catalogue, stock, discount codes, checkout and order tracking, all served from Supabase.",
       "Every write goes through a database function and row-level security decides what the public key can read, so no service-role key ships to the browser.",
@@ -162,7 +163,6 @@ export const ecommerce: Project[] = [
       "Customer accounts, product reviews and a track-order page that needs the order number and phone.",
       "If the backend is unreachable the store falls back to a bundled catalogue.",
     ],
-    next: "Replace the placeholder prices and delivery policy with the brand's real ones.",
   },
   {
     slug: "dastaar-and-co",

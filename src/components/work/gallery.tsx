@@ -1,47 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { Category, Screenshot } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { DeviceFrame } from "./device-frame";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
 export function Gallery({ shots, title, category }: { shots: Screenshot[]; title: string; category: Category }) {
   const [index, setIndex] = useState(0);
-  const [dir, setDir] = useState(1);
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const shot = shots[index];
   const portrait = shot.frame === "phone";
 
-  const go = (next: number) => {
-    setDir(next > index ? 1 : -1);
-    setIndex((next + shots.length) % shots.length);
-  };
+  const go = (next: number) => setIndex((next + shots.length) % shots.length);
 
   return (
     <div>
       <div className={cn("relative overflow-hidden rounded-2xl border border-border bg-card", portrait ? "aspect-[16/11] sm:aspect-[16/9]" : "aspect-[16/10]")}>
-        <AnimatePresence initial={false} custom={dir} mode="popLayout">
-          <motion.div
-            key={shot.src}
-            custom={dir}
-            initial={{ opacity: 0, x: dir * 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -dir * 24, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
-            transition={{ duration: 0.35, ease }}
-            className="absolute inset-0"
-          >
-            <DeviceFrame shot={shot} title={title} category={category} sizes="(min-width: 1280px) 900px, 100vw" priority />
-          </motion.div>
-        </AnimatePresence>
+        <div className="absolute inset-0">
+          <DeviceFrame shot={shot} title={title} category={category} sizes="(min-width: 1280px) 1080px, 90vw" priority={index === 0} />
+        </div>
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => dialog.current?.showModal()}
           aria-label="Open full size"
           className="absolute top-3 right-3 z-10 inline-flex size-9 pointer-coarse:size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
         >
@@ -58,7 +40,7 @@ export function Gallery({ shots, title, category }: { shots: Screenshot[]; title
           </>
         ) : null}
       </div>
-      <p className="mt-2 flex items-center justify-between font-mono text-xs text-muted-foreground">
+      <p className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
         <span>{shot.alt}</span>
         <span>
           {index + 1} / {shots.length}
@@ -85,14 +67,25 @@ export function Gallery({ shots, title, category }: { shots: Screenshot[]; title
         </ul>
       ) : null}
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92vh] w-[min(96vw,1200px)] max-w-none overflow-hidden border-border bg-background p-2 sm:max-w-none">
-          <DialogTitle className="sr-only">{shot.alt}</DialogTitle>
-          <div className="relative h-[80vh] w-full">
-            <Image src={shot.src} alt={shot.alt} fill sizes="96vw" className="object-contain" />
-          </div>
-        </DialogContent>
-      </Dialog>
+      {/* A lazy image inside a closed dialog is not downloaded. */}
+      <dialog
+        ref={dialog}
+        aria-label={shot.alt}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        className="m-auto h-[92dvh] w-[96vw] max-w-none rounded-2xl border border-border bg-background p-2 text-foreground"
+      >
+        <div className="relative h-full w-full">
+          <Image src={shot.src} alt={shot.alt} fill sizes="96vw" className="object-contain" />
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => dialog.current?.close()}
+            className="absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-background focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }

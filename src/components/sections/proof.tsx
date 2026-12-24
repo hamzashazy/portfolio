@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { AnimatedNumber } from "@/components/animated-number";
 import { Reveal, SectionHeading } from "@/components/reveal";
+import { StatusPill } from "@/components/work/status-pill";
 import { countByStatus, projects, sortedProjects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import type { Platform } from "@/data/types";
@@ -23,18 +23,18 @@ export function Proof() {
     <section id="proof" className="band scroll-mt-16">
       <div className="shell py-12 sm:py-16 lg:py-24">
         <SectionHeading title="Built, shipped, in market" description="Every project carries its real status, from prototype to live." />
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal as="li" key={s.label} delay={i * 0.05} className="surface p-6">
-              <AnimatedNumber value={s.value} className="font-numeric text-4xl text-gold sm:text-5xl" />
-              <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          {stats.map((s) => (
+            <Reveal as="li" key={s.label} className="border-t border-border pt-5">
+              <p className="font-display text-6xl leading-none font-bold text-gold tabular-nums sm:text-7xl">{s.value}</p>
+              <p className="mt-3 text-muted-foreground">{s.label}</p>
             </Reveal>
           ))}
         </ul>
 
         <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
           <Reveal>
-            <h3 className="label-mono">In progress now</h3>
+            <h3 className="label-sm">In progress now</h3>
             <ul className="mt-4 divide-y divide-border border-y border-border">
               {active.map((p) => (
                 <li key={p.slug} className="relative flex items-center gap-4 py-3.5">
@@ -42,17 +42,15 @@ export function Proof() {
                     <Link href={`/work/${p.slug}`} className="font-medium underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:underline focus-visible:outline-none">
                       {p.title}
                     </Link>
-                    <p className="truncate text-sm text-muted-foreground">{p.statusNote ?? p.tagline}</p>
+                    <p className="truncate text-sm text-muted-foreground">{p.tagline}</p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                    <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> Active
-                  </span>
+                  <StatusPill status={p.status} />
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.08}>
-            <h3 className="label-mono">Where I work</h3>
+          <Reveal>
+            <h3 className="label-sm">Where I work</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {platforms.map((p) => (
                 <li key={p} className="chip">{p}</li>

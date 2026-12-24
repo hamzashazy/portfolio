@@ -93,7 +93,7 @@ export function HireDock() {
         />
       </span>
       <span className="min-w-0 truncate text-sm font-medium">Available for work</span>
-      <Link href="/#contact" className="btn-solid h-9 shrink-0 px-4 pointer-coarse:h-11">
+      <Link href="/#contact" className="btn-solid shrink-0">
         Hire me
       </Link>
       <button

@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -45,15 +43,10 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-body), ui-sans-serif, sans-serif;
-  /* Wide numerals for stats, step numbers and the contact email. */
-  --font-numeric: var(--font-michroma), var(--font-jetbrains), ui-monospace, monospace;
-  /* Handwritten side notes; use sparingly. */
-  --font-hand: var(--font-caveat), cursive;
 
   --color-bar: var(--bar);
   --color-bar-foreground: var(--bar-foreground);
   --color-gold: var(--gold);
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
   --font-heading: var(--font-display);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -205,8 +198,8 @@
   }
 }
 
-@utility label-mono {
-  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground;
+@utility label-sm {
+  @apply text-[13px] font-medium text-muted-foreground;
 }
 
 @utility surface {
@@ -223,6 +216,21 @@
   &::-webkit-scrollbar { display: none; }
 }
 
+/* Scroll reveal without JavaScript. Browsers without view timelines simply show the content. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+  }
+}
+
+/* Native <dialog>: menu drawer and screenshot lightbox. */
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+html:has(dialog[open]) { overflow: hidden; }
+
 /* Page gutter shared by the top bar and every section. */
 @utility shell {
   @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
@@ -236,7 +244,7 @@
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-md border border-border bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground/85;
+  @apply inline-flex items-center rounded-md border border-border bg-card px-3 py-1.5 text-[13px] text-foreground/85;
 }
 
 /* Numbered card with a ruled top edge: process steps, experience, skills. */
@@ -259,6 +267,7 @@ html[data-entered] #welcome-gate { display: none; }
 @utility band {
   background: var(--bar);
   color: var(--bar-foreground);
+  --background: var(--bar);
   --foreground: var(--bar-foreground);
   --card: color-mix(in oklch, var(--bar-foreground) 6%, var(--bar));
   --card-foreground: var(--bar-foreground);
