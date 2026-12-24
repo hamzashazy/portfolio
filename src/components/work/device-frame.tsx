@@ -75,14 +75,14 @@ export function DeviceFrame({ shot, shots, icon, title, category, sizes = "(min-
   if (shot.frame === "browser" || shot.frame === "desktop") {
     return (
       <Stage category={category} className={className}>
-        <div className="relative mx-[5%] mt-[5%] flex h-full flex-col overflow-hidden rounded-t-lg border border-b-0 border-white/15 bg-zinc-950 shadow-2xl shadow-black/50">
+        <div className="relative mx-[5%] mt-[5%] overflow-hidden rounded-t-lg border border-b-0 border-white/15 bg-zinc-950 shadow-2xl shadow-black/50">
           <div className="flex h-6 shrink-0 items-center gap-1.5 border-b border-white/10 bg-zinc-900 px-2.5">
             <span className="size-2 rounded-full bg-zinc-600" />
             <span className="size-2 rounded-full bg-zinc-600" />
             <span className="size-2 rounded-full bg-zinc-600" />
             {shot.frame === "browser" ? <span className="ml-2 h-3 flex-1 rounded-sm bg-zinc-800" /> : null}
           </div>
-          <div className="relative flex-1">
+          <div className="relative aspect-[16/10]">
             <Image src={shot.src} alt={shot.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
           </div>
         </div>

@@ -1,38 +1,20 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
-import { cn } from "@/lib/utils";
 
-export function ThemeToggle({ className }: { className?: string }) {
+/** Only used on the emerald top bar. CSS picks the icon, so nothing waits for hydration. */
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
-  const isDark = mounted ? resolvedTheme === "dark" : true;
-
   return (
     <button
       type="button"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className={cn(
-        "relative inline-flex size-9 pointer-coarse:size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-        className,
-      )}
+      aria-label="Switch between light and dark mode"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-bar-foreground/40 transition-colors hover:bg-bar-foreground/10 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none pointer-coarse:size-11"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={isDark ? "moon" : "sun"}
-          initial={{ rotate: -40, opacity: 0, scale: 0.7 }}
-          animate={{ rotate: 0, opacity: 1, scale: 1 }}
-          exit={{ rotate: 40, opacity: 0, scale: 0.7 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex"
-        >
-          {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
-        </motion.span>
-      </AnimatePresence>
+      <Moon className="hidden size-4 dark:block" aria-hidden="true" />
+      <Sun className="size-4 dark:hidden" aria-hidden="true" />
     </button>
   );
 }

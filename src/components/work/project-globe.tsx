@@ -13,6 +13,7 @@ const ARC_LIFT = 0.07;
 const TILT = 0.35; // axial tilt, rad
 const TURN_MS = 40000;
 const PULSE_MS = 3600;
+const IDLE_FRAME_MS = 32; // the slow idle spin draws at about 30fps; dragging and fly-to run at full rate
 const DRAG_PX = 6;
 const TAU = Math.PI * 2;
 const HOVER_SCALE = 1.15;
@@ -123,6 +124,7 @@ export function ProjectGlobe() {
     let px = -1;
     let py = -1;
     let inView = false;
+    let ready = false; // set once the page has loaded and gone idle, so the globe never competes with first paint
     let visible = !document.hidden;
     let raf = 0;
     const colors = { gold: "#b8962e", bar: "#0b2a20", card: "#ffffff", font: "ui-sans-serif, system-ui, sans-serif" };
@@ -336,6 +338,11 @@ export function ProjectGlobe() {
 
     const frame = (t: number) => {
       raf = 0;
+      const busy = dragging || flying || Math.abs(vYaw) > 1e-5 || Math.abs(vPitch) > 1e-5 || hoverRef.current >= 0;
+      if (!busy && lastT && t - lastT < IDLE_FRAME_MS - 4) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = lastT ? Math.min(64, t - lastT) : 16;
       lastT = t;
       now = t;
@@ -367,7 +374,7 @@ export function ProjectGlobe() {
     };
 
     function kick() {
-      if (!raf && inView && visible) raf = requestAnimationFrame(frame);
+      if (!raf && ready && inView && visible && document.documentElement.dataset.entered) raf = requestAnimationFrame(frame);
     }
     wake.current = (i) => {
       if (i !== undefined && i >= 0) {
@@ -384,7 +391,7 @@ export function ProjectGlobe() {
       const w = Math.round(wrap.clientWidth);
       if (!w) return;
       size = w;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(w * dpr);
       fontStr = `700 ${Math.round(dotR() * 0.95)}px ${colors.font}`;
@@ -482,7 +489,12 @@ export function ProjectGlobe() {
     }
     io.observe(canvas);
     ro.observe(wrap);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-entered"] });
+    const start = () => {
+      ready = true;
+      kick();
+    };
+    const startTimer = setTimeout(start, 1200);
     document.addEventListener("visibilitychange", onVis);
     canvas.addEventListener("pointerdown", onDown);
     canvas.addEventListener("pointermove", onMove);
@@ -492,6 +504,7 @@ export function ProjectGlobe() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(startTimer);
       io.disconnect();
       ro.disconnect();
       mo.disconnect();
@@ -509,7 +522,7 @@ export function ProjectGlobe() {
 
   return (
     <div className="mx-auto w-full">
-      <div className="animate-in fade-in zoom-in-[0.94] fill-mode-both delay-200 duration-700 ease-out-expo mx-auto w-[min(100%,520px,max(300px,calc(100svh-290px)))]">
+      <div className="mx-auto w-[min(100%,540px,max(300px,calc(100svh-230px)))]">
         <div ref={wrapRef} className="relative aspect-square w-full">
           <div
             className="pointer-events-none absolute inset-x-[14%] bottom-[2%] h-[7%] rounded-[50%] bg-foreground/15 blur-xl"
@@ -524,7 +537,7 @@ export function ProjectGlobe() {
           />
           <div
             ref={labelRef}
-            className={`pointer-events-none absolute top-0 left-0 rounded-full bg-bar px-3 py-1 font-mono text-[11px] whitespace-nowrap text-bar-foreground ${hover >= 0 && !sel ? "opacity-100" : "opacity-0"}`}
+            className={`pointer-events-none absolute top-0 left-0 rounded-full bg-bar px-3 py-1 text-[13px] whitespace-nowrap text-bar-foreground ${hover >= 0 && !sel ? "opacity-100" : "opacity-0"}`}
             aria-hidden="true"
           >
             {hover >= 0 ? sortedProjects[hover].title : ""}
@@ -532,7 +545,7 @@ export function ProjectGlobe() {
           {sel ? (
             <div
               key={sel.slug}
-              className="surface animate-in fade-in zoom-in-[0.97] slide-in-from-bottom-2 fill-mode-both absolute inset-x-2 bottom-2 rounded-2xl p-4 text-left shadow-lg duration-[350ms] ease-out-expo"
+              className="surface animate-rise absolute inset-x-2 bottom-2 rounded-2xl p-4 text-left shadow-lg"
               role="group"
               aria-label="Selected project"
             >
@@ -563,20 +576,20 @@ export function ProjectGlobe() {
       </div>
 
       <p
-        className={`mx-auto mt-2 w-fit rounded-full bg-bar px-4 py-1.5 font-mono text-[11px] tracking-[0.1em] text-bar-foreground ${explored ? "" : "motion-safe:animate-pulse motion-safe:[animation-duration:3.5s]"}`}
+        className={`mx-auto mt-2 w-fit rounded-full bg-bar px-4 py-1.5 text-[13px] text-bar-foreground ${explored ? "" : "motion-safe:animate-pulse motion-safe:[animation-duration:3.5s]"}`}
       >
         <span className="pointer-coarse:hidden">Click a dot to explore my work</span>
         <span className="hidden pointer-coarse:inline">Tap a dot to explore my work</span>
       </p>
 
-      <ul className="mx-auto mt-3 flex flex-wrap items-center justify-center gap-x-1 gap-y-1 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase" aria-label="Highlight a category">
+      <ul className="mx-auto mt-3 flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-[13px] text-muted-foreground" aria-label="Highlight a category">
         {CATEGORIES.map((c) => (
           <li key={c.id}>
             <button
               type="button"
               aria-pressed={focus === c.id}
               onClick={() => toggleFocus(c.id)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 uppercase transition-[background-color,color,opacity] duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:min-h-11 ${focus === c.id ? "bg-bar text-bar-foreground" : focus ? "opacity-50 hover:opacity-100" : "hover:text-foreground"}`}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 transition-[background-color,color,opacity] duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:min-h-11 ${focus === c.id ? "bg-bar text-bar-foreground" : focus ? "opacity-50 hover:opacity-100" : "hover:text-foreground"}`}
             >
               <span className="size-2.5 rounded-full" style={{ backgroundColor: `var(--cat-${c.id})` }} aria-hidden="true" />
               {c.short}
@@ -588,7 +601,7 @@ export function ProjectGlobe() {
       <ul className="sr-only">
         {sortedProjects.map((p) => (
           <li key={p.slug}>
-            <Link href={`/work/${p.slug}`}>{p.title}</Link>
+            <Link href={`/work/${p.slug}`} prefetch={false}>{p.title}</Link>
           </li>
         ))}
       </ul>

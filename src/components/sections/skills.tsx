@@ -4,20 +4,16 @@ import { Reveal, SectionHeading } from "@/components/reveal";
 export function Skills() {
   return (
     <section id="skills" className="scroll-mt-16">
-      <div className="shell border-t border-border py-12 sm:py-16 lg:py-24">
+      <div className="shell py-12 sm:py-16 lg:py-24">
         <SectionHeading title="Skills and tools" description="Grouped by where it shows up in the work above." />
-        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
-          {skills.map((group, i) => (
-            <Reveal key={group.group} delay={(i % 3) * 0.05} className="step-card">
-              <h3 className="label-mono">{group.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((s) => (
-                  <li key={s} className="chip">{s}</li>
-                ))}
-              </ul>
+        <dl className="divide-y divide-border border-y border-border">
+          {skills.map((group) => (
+            <Reveal key={group.group} className="grid gap-x-8 gap-y-1.5 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
+              <dt className="font-display text-lg font-bold">{group.group}</dt>
+              <dd className="text-lg text-muted-foreground">{group.items.join(", ")}</dd>
             </Reveal>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FileDown, Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { FileDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { nav, profile } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -16,7 +15,7 @@ const ids = nav.map((n) => n.id);
 const focus = "focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none";
 
 export function TopBar() {
-  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
   const active = useActiveSection(ids);
   const name = useVisitorName();
   const sentinel = useRef<HTMLDivElement>(null);
@@ -61,7 +60,7 @@ export function TopBar() {
                   href={`/#${item.id}`}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
-                    "relative inline-block rounded py-2 font-mono text-[12px] tracking-[0.08em] uppercase transition-opacity hover:opacity-100",
+                    "relative inline-block rounded py-2 text-[15px] transition-opacity hover:opacity-100",
                     "after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-200 hover:after:scale-x-100 aria-[current=true]:after:scale-x-100",
                     focus,
                     active === item.id ? "opacity-100" : "opacity-[0.72]",
@@ -75,24 +74,21 @@ export function TopBar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-2">
-          <ThemeToggle className="border-bar-foreground/40 bg-transparent text-bar-foreground hover:bg-bar-foreground/10 focus-visible:ring-2 focus-visible:ring-gold" />
+          <ThemeToggle />
           <Link
             href="/#contact"
             className={cn(
-              "inline-flex h-10 items-center gap-2 rounded-full bg-bar-foreground px-3 pointer-coarse:h-11 sm:px-4 font-mono text-[11px] tracking-[0.12em] whitespace-nowrap text-bar uppercase transition-transform hover:-translate-y-0.5",
+              "inline-flex h-10 items-center gap-2 rounded-full bg-bar-foreground px-3 pointer-coarse:h-11 sm:px-4 text-[13px] whitespace-nowrap text-bar transition-transform hover:-translate-y-0.5",
               focus,
             )}
           >
             <span className="size-2 shrink-0 animate-pulse-dot rounded-full bg-current text-emerald-600" aria-hidden="true" />
-            <span className="hidden md:inline">Available for work – Start a project</span>
-            <span className="md:hidden">Start a project</span>
+            Start a project
           </Link>
-
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
               <button
                 type="button"
                 aria-label="Open menu"
+                onClick={() => menu.current?.showModal()}
                 className={cn(
                   "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-bar-foreground/40 text-bar-foreground hover:bg-bar-foreground/10 pointer-coarse:size-11 lg:hidden",
                   focus,
@@ -100,30 +96,42 @@ export function TopBar() {
               >
                 <Menu className="size-4" />
               </button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] gap-0 p-0">
-              <SheetHeader className="border-b border-border p-5">
-                <SheetTitle className="font-display">Menu</SheetTitle>
-                <SheetDescription className="sr-only">Jump to a section of the page.</SheetDescription>
-              </SheetHeader>
+          <dialog
+            ref={menu}
+            aria-label="Menu"
+            onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+            className="menu-drawer mr-0 ml-auto h-dvh max-h-none w-[300px] max-w-[85vw] bg-popover text-popover-foreground"
+          >
+            <div className="flex min-h-full flex-col">
+              <div className="flex items-center justify-between border-b border-border p-5">
+                <h2 className="text-lg font-bold">Menu</h2>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => menu.current?.close()}
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-4 flex flex-col items-start gap-2">
                   <span className="chip max-w-full gap-2 whitespace-normal">
                     <span className="size-2 shrink-0 animate-pulse-dot rounded-full bg-current text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                     {profile.availability}
                   </span>
-                  <span className="label-mono">{profile.location}</span>
+                  <span className="label-sm">{profile.location}</span>
                 </div>
                 <nav aria-label="Sections">
                   <ul className="flex flex-col gap-2">
-                    {nav.map((item, i) => (
-                      <li key={item.id} className="sheet-item" style={{ "--i": i } as React.CSSProperties}>
+                    {nav.map((item) => (
+                      <li key={item.id}>
                         <Link
                           href={`/#${item.id}`}
-                          onClick={() => setOpen(false)}
+                          onClick={() => menu.current?.close()}
                           aria-current={active === item.id ? "true" : undefined}
                           className={cn(
-                            "flex min-h-11 items-center rounded-lg px-3 font-mono text-xs tracking-[0.08em] uppercase focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                            "flex min-h-11 items-center rounded-lg px-3 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                             active === item.id ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground",
                           )}
                         >
@@ -134,14 +142,14 @@ export function TopBar() {
                   </ul>
                 </nav>
                 <div className="mt-auto flex flex-col gap-4 pt-6">
-                  <a href={profile.resume} download="Hamza-Shahzad-Resume.pdf" className="btn-solid h-10 text-sm">
+                  <a href={profile.resume} download="Hamza-Shahzad-Resume.pdf" className="btn-solid">
                     <FileDown className="size-4" /> Download resume
                   </a>
                   <SocialLinks />
                 </div>
               </div>
-            </SheetContent>
-          </Sheet>
+            </div>
+          </dialog>
         </div>
       </div>
 
@@ -161,8 +169,8 @@ export function TopBar() {
       @keyframes name-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
       @keyframes sheet-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
       .name-in { animation: name-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-      .sheet-item { animation: sheet-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 40ms + 80ms); }
-      @media (prefers-reduced-motion: reduce) { .name-in, .sheet-item { animation: none; } }`}</style>
+      .menu-drawer[open] { animation: sheet-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+      @media (prefers-reduced-motion: reduce) { .name-in, .menu-drawer[open] { animation: none; } }`}</style>
     </header>
     </>
   );

@@ -4,7 +4,7 @@ import { nav, profile } from "@/data/profile";
 import { SocialLinks } from "./social-links";
 
 const link =
-  "inline-flex items-center gap-1.5 rounded font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:min-h-11";
+  "inline-flex items-center gap-1.5 rounded text-[13px] text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:min-h-11";
 
 export function Footer() {
   return (
@@ -13,8 +13,8 @@ export function Footer() {
       <div className="border-t border-border pt-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
           <div className="flex flex-col gap-1">
-            <p className="label-mono text-foreground">{profile.name}</p>
-            <p className="label-mono">
+            <p className="label-sm text-foreground">{profile.name}</p>
+            <p className="label-sm">
               {profile.location.split(" · ")[0]} · © {new Date().getFullYear()}
             </p>
           </div>

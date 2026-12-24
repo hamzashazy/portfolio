@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Caveat, JetBrains_Mono, Michroma, Outfit } from "next/font/google";
+import { Bricolage_Grotesque, Outfit } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TopBar } from "@/components/shell/top-bar";
 import { WelcomeGate } from "@/components/shell/welcome-gate";
@@ -10,9 +10,6 @@ import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const michroma = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-michroma", display: "swap", preload: false });
-const caveat = Caveat({ subsets: ["latin"], weight: "600", variable: "--font-caveat", display: "swap", preload: false });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -47,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${outfit.variable} ${jetbrains.variable} ${michroma.variable} ${caveat.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${outfit.variable}`}>
       <head>
         {/* Returning visitors skip the welcome gate before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('entered'))document.documentElement.dataset.entered='1'}catch(e){}" }} />

@@ -70,21 +70,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
       </Reveal>
 
-      <Reveal delay={0.05} className="mt-6 flex flex-wrap items-center gap-3">
-        <span className={cn("inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase", cat.text)}>
+      <Reveal className="mt-6 flex flex-wrap items-center gap-3">
+        <span className={cn("inline-flex items-center gap-1.5 text-[13px]", cat.text)}>
           <Icon className="size-3.5" /> {category?.label}
         </span>
         <StatusPill status={project.status} note={project.statusNote} />
-        <span className="font-mono text-[11px] text-muted-foreground">{project.year}</span>
+        <span className="text-[13px] text-muted-foreground">{project.year}</span>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal>
         <h1 className="mt-4 font-display text-[clamp(2.2rem,5.4vw,4.2rem)] leading-[1.05] font-bold tracking-[-0.025em]">{project.title}</h1>
         <p className="mt-3 max-w-2xl text-lg font-light text-muted-foreground">{project.tagline}</p>
       </Reveal>
 
       {linkButtons.length > 0 ? (
-        <Reveal delay={0.15} className="mt-6 flex flex-wrap gap-2">
+        <Reveal className="mt-6 flex flex-wrap gap-2">
           {linkButtons.map(({ href, label, icon: LIcon, primary }) => (
             <a
               key={href}
@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Reveal>
       ) : null}
 
-      <Reveal delay={0.2} className="mt-8">
+      <Reveal className="mt-8">
         {shots.length > 0 ? (
           <Gallery shots={shots} title={project.title} category={project.category} />
         ) : (
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         )}
         {shots.length === 0 ? (
-          <p className="mt-2 font-mono text-xs text-muted-foreground">
+          <p className="mt-2 text-xs text-muted-foreground">
             {project.role === "Client work" || project.role === "Built at Miana" || project.role === "Client brand" ? "Client work: no public screenshots." : "Screenshots coming soon."}
           </p>
         ) : null}
@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.film ? (
         <Reveal className="mt-10">
-          <h2 className="label-mono">The {project.film.seconds}-second film</h2>
+          <h2 className="label-sm">The {project.film.seconds}-second film</h2>
           <Film film={project.film} title={project.title} className="mt-3" />
         </Reveal>
       ) : null}
@@ -124,11 +124,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="space-y-10">
           <Reveal>
-            <h2 className="label-mono">The product</h2>
+            <h2 className="label-sm">The product</h2>
             <p className="mt-3 text-base leading-relaxed text-foreground/90 sm:text-lg">{project.summary}</p>
           </Reveal>
           <Reveal>
-            <h2 className="label-mono">Highlights</h2>
+            <h2 className="label-sm">Highlights</h2>
             <ul className="mt-3 space-y-2.5">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-3 text-foreground/90">
@@ -140,7 +140,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </Reveal>
           {project.next ? (
             <Reveal>
-              <h2 className="label-mono">Status and next steps</h2>
+              <h2 className="label-sm">Status and next steps</h2>
               <p className="mt-3 text-foreground/90">
                 <span className="font-medium">{statusInfo?.label}.</span> {statusInfo?.description} {project.next}
               </p>
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ) : null}
         </div>
 
-        <Reveal delay={0.05} className="surface h-fit divide-y divide-border">
+        <Reveal className="surface h-fit divide-y divide-border">
           <Meta label="My role">{project.role}</Meta>
           <Meta label="Platforms">
             <ul className="flex flex-wrap gap-2">
@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <Meta label="Stack">
             <ul className="flex flex-wrap gap-1.5">
               {project.stack.map((s) => (
-                <li key={s} className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                <li key={s} className="rounded-md bg-muted px-2 py-0.5 text-[13px] text-muted-foreground">
                   {s}
                 </li>
               ))}
@@ -195,7 +195,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 function Meta({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="px-5 py-4">
-      <p className="label-mono">{label}</p>
+      <p className="label-sm">{label}</p>
       <div className="mt-1.5 text-sm">{children}</div>
     </div>
   );
@@ -212,7 +212,7 @@ function PagerLink({ project, dir }: { project: (typeof sortedProjects)[number];
         isNext && "sm:text-right",
       )}
     >
-      <span className={cn("label-mono flex items-center gap-2", isNext && "sm:justify-end")}>
+      <span className={cn("label-sm flex items-center gap-2", isNext && "sm:justify-end")}>
         {!isNext ? <Arrow className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-1" aria-hidden="true" /> : null}
         {isNext ? "Next" : "Previous"}
         {isNext ? <Arrow className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" aria-hidden="true" /> : null}

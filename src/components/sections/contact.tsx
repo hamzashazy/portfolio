@@ -19,7 +19,7 @@ export function Contact() {
         <Reveal>
           <a
             href={`mailto:${profile.email}`}
-            className="font-numeric text-[clamp(1.1rem,3.4vw,2.4rem)] break-all underline decoration-gold decoration-2 underline-offset-8 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:break-normal"
+            className="font-display font-bold tabular-nums text-[clamp(1.1rem,3.4vw,2.4rem)] break-all underline decoration-gold decoration-2 underline-offset-8 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:break-normal"
           >
             {profile.email}
           </a>
@@ -28,8 +28,8 @@ export function Contact() {
           <Reveal>
             <ContactForm />
           </Reveal>
-          <Reveal delay={0.08}>
-            <h3 className="label-mono">Or reach me here</h3>
+          <Reveal>
+            <h3 className="label-sm">Or reach me here</h3>
             <ul className="mt-4 flex flex-wrap gap-2 pointer-coarse:gap-3">
               {items.map(({ name, href, icon: Icon }) => (
                 <li key={name}>
